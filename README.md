@@ -10,7 +10,7 @@ This website showcases Open Systems Lab's expertise in AI infrastructure consult
 
 - **Static Site Generator**: Hugo v0.148.2 (extended)
 - **Theme**: PaperMod
-- **Deployment**: Netlify with GitHub Actions
+- **Deployment**: Cloudflare Pages, built from `main`
 - **Build Time**: ~40ms (optimized)
 
 ## Quick Start
@@ -136,7 +136,7 @@ make docker-serve
 
 ### GitHub Actions Workflows
 
-Three automated workflows handle different aspects of the development pipeline:
+Two automated workflows test the site:
 
 **1. Testing Workflow (`.github/workflows/test.yml`)**
 - **Triggers**: Push to `master/main/develop`, pull requests, manual dispatch
@@ -150,38 +150,17 @@ Three automated workflows handle different aspects of the development pipeline:
 - **Tools**: Trivy, GitLeaks, NPM Audit, custom security checks
 - **Integration**: SARIF reports to GitHub Security tab
 
-**3. Deployment Workflow (`.github/workflows/deploy.yml`)**
-- **Triggers**: Push to `master/main`, manual dispatch
-- **Purpose**: Production builds and Netlify deployment
-- **Features**: Automatic deployment, pull request previews, rollback support
+### Deployment
 
-### Automatic Deployment Setup
+Cloudflare Pages builds and serves the site. Its project, `homepage`, is connected to this
+repository:
 
-**Required GitHub Secrets:**
-```
-NETLIFY_AUTH_TOKEN  # Your Netlify authentication token
-NETLIFY_SITE_ID     # Your Netlify site ID
-```
+- Production branch: `main`. A push to `main` updates opensystemslab.com.
+- Build command: `hugo`. Output directory: `public`.
+- Any other branch gets a preview at `<branch>.homepage-7iw.pages.dev`. Hugo leaves out
+  pages marked `draft: true`, so a draft is not published in a preview either.
 
-**Deployment Flow:**
-1. **Push to master** → Triggers automated workflows
-2. **Security scan** → Vulnerability and secret detection
-3. **Build & test** → Hugo build with validation
-4. **Deploy** → Automatic Netlify deployment
-5. **Notify** → GitHub comments with deployment URLs
-
-### Manual Deployment Options
-
-1. **Netlify (Recommended)**:
-   - Connect GitHub repository
-   - Build command: `hugo --minify --environment production`
-   - Publish directory: `public`
-
-2. **Vercel**: Zero-config deployment from GitHub
-
-3. **GitHub Pages**: Enable Pages in repository settings
-
-4. **Custom CDN**: Build locally and upload to your preferred CDN
+No GitHub Actions workflow deploys the site.
 
 ## Development Process Overview
 
@@ -209,9 +188,8 @@ flowchart TD
     C --> D{All Checks Pass?}
     D -->|No| E[Fix Issues]
     E --> A
-    D -->|Yes| F[Deploy to Netlify]
-    F --> G[Update Live Site]
-    G --> H[Notify Team]
+    D -->|Yes| F[Merge to main]
+    F --> G[Cloudflare Pages builds and serves the site]
 ```
 
 ### Quality Gates
@@ -243,7 +221,6 @@ flowchart TD
 - `content/case-studies.md` - Project case studies
 - `content/about.md` - Company information
 - `config.toml` - Hugo configuration
-- `netlify.toml` - Netlify deployment settings
 
 ## Performance
 

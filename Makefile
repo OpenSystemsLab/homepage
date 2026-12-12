@@ -44,8 +44,7 @@ clean: ## Clean build artifacts
 
 deploy: build ## Build and deploy to production
 	@echo "🚀 Deploying to production..."
-	@echo "ℹ️  Deployment will be handled by GitHub Actions on push to master"
-	@echo "ℹ️  Or configure Netlify CLI for manual deployment"
+	@echo "ℹ️  Cloudflare Pages builds and deploys the site on a push to main"
 
 # ACT (Local GitHub Actions Testing) Commands
 

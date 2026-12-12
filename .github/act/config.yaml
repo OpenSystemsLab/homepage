@@ -10,8 +10,6 @@ platforms:
 # Default secrets for local testing (use dummy values)
 secrets:
   GITHUB_TOKEN: dummy_token
-  NETLIFY_AUTH_TOKEN: dummy_netlify_token
-  NETLIFY_SITE_ID: dummy_site_id
 
 # Environment variables
 env:
