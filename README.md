@@ -10,7 +10,7 @@ This website showcases Open Systems Lab's expertise in AI infrastructure consult
 
 - **Static Site Generator**: Hugo v0.148.2 (extended)
 - **Theme**: PaperMod
-- **Deployment**: Netlify with GitHub Actions
+- **Deployment**: Cloudflare Pages, built from `main`
 - **Build Time**: ~40ms (optimized)
 
 ## Quick Start
@@ -47,7 +47,7 @@ hugo --minify --environment production
 
 ### Local Development (Makefile-Based)
 
-The entire development, testing, and deployment process can be managed locally using our comprehensive Makefile:
+The Makefile runs the local development and checks:
 
 ```bash
 # Show all available commands
@@ -67,43 +67,6 @@ make build
 
 # Clean build artifacts
 make clean
-```
-
-### Advanced Local Testing
-
-**ACT (Local GitHub Actions Testing):**
-Test GitHub Actions workflows locally before pushing:
-
-```bash
-# Install ACT (macOS)
-brew install act
-
-# Run full test suite locally
-make act-test
-
-# Run security analysis locally
-make act-security
-
-# Run build-only tests
-make act-test-build
-
-# Run lint-only tests
-make act-test-lint
-
-# Dry run to see what would execute
-make act-dry-run
-```
-
-**Local Security Testing:**
-```bash
-# Full security analysis
-make act-security
-
-# Secrets-only scanning
-make act-security-secrets
-
-# List all available ACT workflows
-make act-list
 ```
 
 ### Development Helpers
@@ -132,56 +95,17 @@ make docker-build
 make docker-serve
 ```
 
-## Automated Deployment
+## Deployment
 
-### GitHub Actions Workflows
+Cloudflare Pages builds and serves the site. Its project, `homepage`, is connected to this
+repository:
 
-Three automated workflows handle different aspects of the development pipeline:
+- Production branch: `main`. A push to `main` updates opensystemslab.com.
+- Build command: `hugo`. Output directory: `public`.
+- Any other branch gets a preview at `<branch>.homepage-7iw.pages.dev`. Hugo leaves out
+  pages marked `draft: true`, so a draft is not published in a preview either.
 
-**1. Testing Workflow (`.github/workflows/test.yml`)**
-- **Triggers**: Push to `master/main/develop`, pull requests, manual dispatch
-- **Purpose**: Comprehensive testing including Hugo builds, HTML validation, link checking
-- **Test Modes**: `full`, `build-only`, `lint-only`
-- **Local Testing**: Fully compatible with ACT for local execution
-
-**2. Security Workflow (`.github/workflows/security.yml`)**
-- **Triggers**: Push/PR to `master/main`, daily schedule (2 AM UTC), manual dispatch
-- **Purpose**: Vulnerability scanning, secret detection, security validation
-- **Tools**: Trivy, GitLeaks, NPM Audit, custom security checks
-- **Integration**: SARIF reports to GitHub Security tab
-
-**3. Deployment Workflow (`.github/workflows/deploy.yml`)**
-- **Triggers**: Push to `master/main`, manual dispatch
-- **Purpose**: Production builds and Netlify deployment
-- **Features**: Automatic deployment, pull request previews, rollback support
-
-### Automatic Deployment Setup
-
-**Required GitHub Secrets:**
-```
-NETLIFY_AUTH_TOKEN  # Your Netlify authentication token
-NETLIFY_SITE_ID     # Your Netlify site ID
-```
-
-**Deployment Flow:**
-1. **Push to master** → Triggers automated workflows
-2. **Security scan** → Vulnerability and secret detection
-3. **Build & test** → Hugo build with validation
-4. **Deploy** → Automatic Netlify deployment
-5. **Notify** → GitHub comments with deployment URLs
-
-### Manual Deployment Options
-
-1. **Netlify (Recommended)**:
-   - Connect GitHub repository
-   - Build command: `hugo --minify --environment production`
-   - Publish directory: `public`
-
-2. **Vercel**: Zero-config deployment from GitHub
-
-3. **GitHub Pages**: Enable Pages in repository settings
-
-4. **Custom CDN**: Build locally and upload to your preferred CDN
+The repository has no GitHub Actions workflows.
 
 ## Development Process Overview
 
@@ -194,47 +118,31 @@ flowchart TD
     C --> D[make test]
     D --> E{Tests Pass?}
     E -->|No| C
-    E -->|Yes| F[make act-test]
-    F --> G{ACT Tests Pass?}
-    G -->|No| C
-    G -->|Yes| H[git commit & push]
+    E -->|Yes| F[git commit & push]
 ```
 
-### Automated CI/CD Pipeline
+### From a branch to the live site
 
 ```mermaid
 flowchart TD
-    A[git push] --> B[Security Scan]
-    B --> C[Build & Test]
-    C --> D{All Checks Pass?}
-    D -->|No| E[Fix Issues]
-    E --> A
-    D -->|Yes| F[Deploy to Netlify]
-    F --> G[Update Live Site]
-    G --> H[Notify Team]
+    A[git push a branch] --> B[Cloudflare Pages builds a preview]
+    B --> C{Preview looks right?}
+    C -->|No| D[Fix and push again]
+    D --> A
+    C -->|Yes| E[Merge to main]
+    E --> F[Cloudflare Pages builds and serves opensystemslab.com]
 ```
 
-### Quality Gates
+### Checks
 
-**Local Quality Gates (via Makefile):**
-- Hugo configuration validation
-- Development and production builds
-- Content structure verification
-- Local security scanning (with ACT)
-
-**Automated Quality Gates (via GitHub Actions):**
-- Comprehensive security scanning (Trivy, GitLeaks)
-- HTML validation and link checking
-- Performance analysis
-- SARIF security reporting
+- `make test`: the Hugo configuration, a development build and a production build.
+- The Cloudflare Pages preview of each branch: the same build the live site gets.
 
 ### Development Best Practices
 
 1. **Local Testing First**: Always run `make test` before committing
-2. **Security Validation**: Use `make act-security` for security testing
-3. **ACT Integration**: Test workflows locally with ACT before pushing
-4. **Incremental Development**: Use `make watch` for rapid iteration
-5. **Production Validation**: Use `make preview` to test production builds locally
+2. **Incremental Development**: Use `make watch` for rapid iteration
+3. **Production Validation**: Use `make preview` to test production builds locally
 
 ## Site Structure
 
@@ -243,7 +151,6 @@ flowchart TD
 - `content/case-studies.md` - Project case studies
 - `content/about.md` - Company information
 - `config.toml` - Hugo configuration
-- `netlify.toml` - Netlify deployment settings
 
 ## Performance
 
