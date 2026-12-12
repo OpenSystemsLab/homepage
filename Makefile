@@ -1,6 +1,6 @@
 # Open Systems Lab Homepage - Development Makefile
 
-.PHONY: help install dev build test clean deploy act-test act-test-build act-test-lint
+.PHONY: help install dev build test clean deploy serve watch preview lint stats docker-build docker-serve
 
 # Default target
 help: ## Show this help message
@@ -45,74 +45,6 @@ clean: ## Clean build artifacts
 deploy: build ## Build and deploy to production
 	@echo "🚀 Deploying to production..."
 	@echo "ℹ️  Cloudflare Pages builds and deploys the site on a push to main"
-
-# ACT (Local GitHub Actions Testing) Commands
-
-act-check: ## Check if ACT is installed
-	@if ! command -v act > /dev/null; then \
-		echo "❌ ACT is not installed. Please install it:"; \
-		echo "  macOS: brew install act"; \
-		echo "  Linux: curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash"; \
-		echo "  More info: https://github.com/nektos/act"; \
-		exit 1; \
-	else \
-		echo "✅ ACT is installed: $$(act --version)"; \
-	fi
-
-act-test: act-check ## Run full test suite with ACT (local GitHub Actions)
-	@echo "🧪 Running ACT tests (full suite)..."
-	act workflow_dispatch \
-		-W .github/workflows/test.yml \
-		--config .github/act/config.yaml \
-		--input test_mode=full \
-		--input act_testing=true \
-		--input debug_mode=true
-
-act-test-build: act-check ## Run build-only tests with ACT
-	@echo "🧪 Running ACT tests (build only)..."
-	act workflow_dispatch \
-		-W .github/workflows/test.yml \
-		--config .github/act/config.yaml \
-		--input test_mode=build-only \
-		--input act_testing=true \
-		--input debug_mode=true
-
-act-test-lint: act-check ## Run lint-only tests with ACT
-	@echo "🧪 Running ACT tests (lint only)..."
-	act workflow_dispatch \
-		-W .github/workflows/test.yml \
-		--config .github/act/config.yaml \
-		--input test_mode=lint-only \
-		--input act_testing=true \
-		--input debug_mode=true
-
-act-list: act-check ## List available ACT workflows
-	@echo "📋 Available ACT workflows:"
-	act -l
-
-act-dry-run: act-check ## Dry run ACT test workflow
-	@echo "🔍 ACT dry run..."
-	act workflow_dispatch \
-		-W .github/workflows/test.yml \
-		--config .github/act/config.yaml \
-		--input act_testing=true \
-		--dry-run
-
-act-security: act-check ## Run security analysis with ACT
-	@echo "🛡️  Running ACT security analysis..."
-	act workflow_dispatch \
-		-W .github/workflows/security.yml \
-		--config .github/act/config.yaml \
-		--input scan_type=full \
-		--input act_testing=true
-
-act-security-secrets: act-check ## Run secrets-only security scan with ACT
-	@echo "🔍 Running ACT secrets scan..."
-	act workflow_dispatch \
-		-W .github/workflows/security.yml \
-		--config .github/act/config.yaml \
-		--input scan_type=secrets-only \
-		--input act_testing=true
 
 # Development helpers
 
