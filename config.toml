@@ -7,6 +7,7 @@ theme = "PaperMod"
   description = "Open Systems Lab - Kubernetes and Cloud Infrastructure Solutions"
   ShowReadingTime = true
   ShowShareButtons = true
+  ShareButtons = ["linkedin"]
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
@@ -18,9 +19,9 @@ theme = "PaperMod"
     Content = "Kubernetes and Cloud Infrastructure Solutions"
 
   [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/OpenSystemsLab"
+    name = "email"
+    url = "mailto:hello@opensystemslab.com"
 
   [[params.socialIcons]]
-    name = "website"
-    url = "https://opensystemslab.com"
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/anthony-ha"
