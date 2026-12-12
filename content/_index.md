@@ -138,6 +138,6 @@ The solutions typically achieve **80%+ reduction in operational overhead** and d
 
 ---
 
-**Email**: [hello@opensystemslab.com](mailto:hello@opensystemslab.com)
-**Website**: [opensystemslab.com](https://opensystemslab.com)
+**Email**: [hello@opensystemslab.com](mailto:hello@opensystemslab.com)\
+**Website**: [opensystemslab.com](https://opensystemslab.com)\
 **GitHub**: [github.com/OpenSystemsLab](https://github.com/OpenSystemsLab)

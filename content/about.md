@@ -88,6 +88,6 @@ We work with cutting-edge technologies across the entire infrastructure and AI s
 - AI-enhanced research infrastructure
 
 
-**Email**: [hello@opensystemslab.com](mailto:hello@opensystemslab.com)
-**Website**: [opensystemslab.com](https://opensystemslab.com)
+**Email**: [hello@opensystemslab.com](mailto:hello@opensystemslab.com)\
+**Website**: [opensystemslab.com](https://opensystemslab.com)\
 **GitHub**: [github.com/OpenSystemsLab](https://github.com/OpenSystemsLab)

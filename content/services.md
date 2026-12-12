@@ -74,7 +74,7 @@ Cost-effective serverless architectures using modern platforms and technologies.
 ## DevOps & GitOps Automation
 
 ### CI/CD Pipeline Engineering
-Modern continuous integration and deployment pipelines that scale with organization.
+Modern continuous integration and deployment pipelines that scale with the organization.
 
 **Pipeline Features:**
 - Matrix-based builds for multiple platforms
